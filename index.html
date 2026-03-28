@@ -1,0 +1,1861 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rich Global International - Memories & Lucky Draw</title>
+<meta name="description" content="บันทึกความทรงจำงานล่องแพเขื่อนอุบลรัตน์ Rich Global International · ร่วมชิงรางวัล iPad Air M4">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Sarabun:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400&family=Prompt:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* ===== RESET & BASE ===== */
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  /* Original Colors */
+  --gold: #D4A853;
+  --gold-light: #F0D68A;
+  --deep-red: #8B1A2B;
+  --navy: #1A1F3A;
+  --cream: #FFF8EE;
+  --warm-white: #FFFDF8;
+  --rose: #E8A0B5;
+  --coral: #FF6B6B;
+  --teal: #2BA5A5;
+  --berry: #9B2C6B;
+
+  /* Design Tokens - Spacing (4px scale) */
+  --s-1: 4px; --s-2: 8px; --s-3: 12px; --s-4: 16px;
+  --s-5: 20px; --s-6: 24px; --s-8: 32px; --s-10: 40px;
+  --s-12: 48px; --s-16: 64px; --s-20: 80px;
+
+  /* Design Tokens - Radius */
+  --r-sm: 8px; --r-md: 12px; --r-lg: 20px; --r-xl: 28px;
+
+  /* Design Tokens - Transitions */
+  --ease: cubic-bezier(0.4, 0, 0.2, 1);
+  --duration: 0.3s;
+}
+
+/* Dark Mode */
+[data-theme="dark"] {
+  --warm-white: #121212;
+  --cream: #1e1e1e;
+  --navy: #e0e0e0;
+  --deep-red: #d4606e;
+  --berry: #c97fb3;
+  --teal: #4dc9c9;
+}
+[data-theme="dark"] .hero { background: linear-gradient(135deg, #0f0a1a 0%, #2D1B4E 40%, #3a1525 100%); }
+[data-theme="dark"] .company-section { background: #0d0b15; }
+[data-theme="dark"] .luckydraw-section { background: #0a0812; }
+[data-theme="dark"] img { filter: brightness(0.92); }
+
+/* Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Focus Visible (Accessibility) */
+:focus-visible {
+  outline: 3px solid var(--gold);
+  outline-offset: 2px;
+  border-radius: var(--r-sm);
+}
+
+html { scroll-behavior: smooth; font-size: 16px; }
+
+body {
+  font-family: 'Sarabun', 'Noto Sans Thai', system-ui, sans-serif;
+  background: var(--warm-white);
+  color: var(--navy);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+img { max-width: 100%; height: auto; display: block; }
+
+/* Dark Mode Toggle */
+.theme-toggle {
+  position: fixed;
+  top: var(--s-4);
+  right: var(--s-4);
+  z-index: 1000;
+  width: 44px; height: 44px;
+  border-radius: 50%;
+  border: 2px solid var(--gold);
+  background: var(--navy);
+  color: var(--gold);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.2rem;
+  transition: transform var(--duration) var(--ease);
+}
+.theme-toggle:hover { transform: scale(1.1); }
+[data-theme="dark"] .theme-toggle { background: #1e1e1e; }
+
+/* ===== HERO SECTION ===== */
+.hero {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  background: linear-gradient(135deg, var(--navy) 0%, #2D1B4E 40%, var(--deep-red) 100%);
+  overflow: hidden;
+}
+
+.hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse at 20% 50%, rgba(212,168,83,0.15) 0%, transparent 50%),
+    radial-gradient(ellipse at 80% 20%, rgba(155,44,107,0.2) 0%, transparent 40%),
+    radial-gradient(ellipse at 50% 80%, rgba(43,165,165,0.1) 0%, transparent 50%);
+}
+
+.hero-particles {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
+.particle {
+  position: absolute;
+  width: 4px;
+  height: 4px;
+  background: var(--gold-light);
+  border-radius: 50%;
+  opacity: 0;
+  animation: sparkle 4s infinite;
+}
+
+@keyframes sparkle {
+  0%, 100% { opacity: 0; transform: translateY(0) scale(0); }
+  50% { opacity: 0.8; transform: translateY(-80px) scale(1); }
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+  padding: 2rem;
+  animation: fadeInUp 1.2s ease-out;
+}
+
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(40px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.hero-logo {
+  width: 120px;
+  height: 120px;
+  margin: 0 auto 2rem;
+  background: white;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 0 60px rgba(212,168,83,0.3);
+  animation: pulse-glow 3s ease-in-out infinite;
+  overflow: hidden;
+  padding: 8px;
+}
+
+@keyframes pulse-glow {
+  0%, 100% { box-shadow: 0 0 40px rgba(212,168,83,0.3); }
+  50% { box-shadow: 0 0 80px rgba(212,168,83,0.5); }
+}
+
+.hero-logo span {
+  font-family: 'Playfair Display', serif;
+  font-size: 2.2rem;
+  font-weight: 900;
+  color: var(--navy);
+  letter-spacing: 2px;
+}
+
+.hero h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(2.5rem, 6vw, 5rem);
+  font-weight: 900;
+  color: white;
+  line-height: 1.15;
+  margin-bottom: 0.5rem;
+  text-shadow: 0 4px 30px rgba(0,0,0,0.3);
+}
+
+.hero h1 .accent {
+  background: linear-gradient(90deg, var(--gold), var(--gold-light));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.hero-subtitle {
+  font-family: 'Prompt', sans-serif;
+  font-size: clamp(1rem, 2.5vw, 1.5rem);
+  color: rgba(255,255,255,0.8);
+  font-weight: 300;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  margin-bottom: 1.5rem;
+}
+
+.hero-date {
+  display: inline-block;
+  padding: 0.6rem 2rem;
+  border: 1px solid var(--gold);
+  color: var(--gold-light);
+  font-family: 'Prompt', sans-serif;
+  font-weight: 400;
+  font-size: 1rem;
+  letter-spacing: 2px;
+  border-radius: 50px;
+}
+
+.scroll-hint {
+  position: absolute;
+  bottom: 2rem;
+  left: 50%;
+  transform: translateX(-50%);
+  color: rgba(255,255,255,0.5);
+  font-size: 0.85rem;
+  animation: bounce 2s ease-in-out infinite;
+}
+
+@keyframes bounce {
+  0%, 100% { transform: translateX(-50%) translateY(0); }
+  50% { transform: translateX(-50%) translateY(10px); }
+}
+
+.scroll-hint::after {
+  content: '';
+  display: block;
+  width: 1px;
+  height: 40px;
+  background: linear-gradient(to bottom, rgba(255,255,255,0.5), transparent);
+  margin: 0.5rem auto 0;
+}
+
+/* ===== SECTION STYLES ===== */
+section {
+  padding: 5rem 1.5rem;
+}
+
+.section-header {
+  text-align: center;
+  margin-bottom: 3rem;
+}
+
+.section-tag {
+  font-family: 'Prompt', sans-serif;
+  font-size: 0.8rem;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 0.5rem;
+}
+
+.section-title {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(2rem, 4vw, 3rem);
+  font-weight: 700;
+  color: var(--navy);
+  line-height: 1.2;
+}
+
+.section-title .em {
+  font-style: italic;
+  color: var(--deep-red);
+}
+
+/* ===== INTRO ===== */
+.intro {
+  background: var(--cream);
+  position: relative;
+}
+
+.intro::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 4px;
+  background: linear-gradient(90deg, var(--gold), var(--berry), var(--teal), var(--coral), var(--gold));
+}
+
+.intro-grid {
+  max-width: 1000px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3rem;
+  align-items: center;
+}
+
+.intro-text p {
+  font-size: 1.15rem;
+  line-height: 1.9;
+  color: #4A4A5A;
+  margin-bottom: 1rem;
+}
+
+.intro-text .highlight {
+  color: var(--deep-red);
+  font-weight: 700;
+}
+
+.intro-stats {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem;
+}
+
+.stat-card {
+  background: white;
+  border-radius: 16px;
+  padding: 1.5rem;
+  text-align: center;
+  box-shadow: 0 8px 30px rgba(0,0,0,0.06);
+  transition: transform 0.3s ease;
+}
+
+.stat-card:hover { transform: translateY(-4px); }
+
+.stat-number {
+  font-family: 'Playfair Display', serif;
+  font-size: 2.5rem;
+  font-weight: 900;
+  background: linear-gradient(135deg, var(--berry), var(--coral));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.stat-label {
+  font-family: 'Prompt', sans-serif;
+  font-size: 0.85rem;
+  color: #888;
+  margin-top: 0.25rem;
+}
+
+/* ===== GALLERY ===== */
+.gallery {
+  background: var(--navy);
+  color: white;
+  padding-bottom: 4rem;
+}
+
+.gallery .section-title { color: white; }
+.gallery .section-title .em { color: var(--gold-light); }
+
+.gallery-mosaic {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+}
+
+.gallery-item {
+  position: relative;
+  border-radius: 12px;
+  overflow: hidden;
+  aspect-ratio: 4/3;
+  cursor: pointer;
+  transition: transform 0.4s ease;
+}
+
+.gallery-item:hover { transform: scale(1.02); z-index: 2; }
+
+.gallery-item.featured {
+  grid-column: span 2;
+  grid-row: span 2;
+  aspect-ratio: auto;
+}
+
+.gallery-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s ease;
+}
+
+.gallery-item:hover img { transform: scale(1.08); }
+
+.gallery-item .overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(26,31,58,0.7) 0%, transparent 60%);
+  opacity: 0;
+  transition: opacity 0.3s;
+  display: flex;
+  align-items: flex-end;
+  padding: 1.2rem;
+}
+
+.gallery-item:hover .overlay { opacity: 1; }
+
+.overlay-text {
+  font-family: 'Prompt', sans-serif;
+  font-size: 0.9rem;
+  color: white;
+  font-weight: 300;
+}
+
+/* ===== PRODUCT SECTION ===== */
+.product-section {
+  background: linear-gradient(180deg, var(--cream) 0%, var(--warm-white) 100%);
+  position: relative;
+}
+
+.product-card {
+  max-width: 900px;
+  margin: 0 auto;
+  background: white;
+  border-radius: 24px;
+  overflow: hidden;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.08);
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+
+.product-visual {
+  background: linear-gradient(135deg, #FF6B8A, #FF3CAC, #9B2C6B);
+  padding: 3rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+.product-visual::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 30% 40%, rgba(255,255,255,0.15), transparent 60%);
+}
+
+.product-icon {
+  width: 100px;
+  height: 100px;
+  background: rgba(255,255,255,0.2);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 3rem;
+  margin-bottom: 1.5rem;
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255,255,255,0.3);
+}
+
+.product-name-visual {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: white;
+  text-align: center;
+  position: relative;
+}
+
+.product-badge {
+  display: inline-block;
+  margin-top: 1rem;
+  padding: 0.4rem 1.2rem;
+  background: rgba(255,255,255,0.2);
+  border-radius: 50px;
+  font-family: 'Prompt', sans-serif;
+  font-size: 0.75rem;
+  color: white;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  backdrop-filter: blur(5px);
+}
+
+.product-info {
+  padding: 3rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.product-info h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: var(--navy);
+  margin-bottom: 1rem;
+}
+
+.product-info p {
+  font-size: 1rem;
+  line-height: 1.8;
+  color: #666;
+  margin-bottom: 1.5rem;
+}
+
+.product-features {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.feature-tag {
+  padding: 0.35rem 0.9rem;
+  background: linear-gradient(135deg, rgba(155,44,107,0.08), rgba(255,107,107,0.08));
+  border-radius: 50px;
+  font-family: 'Prompt', sans-serif;
+  font-size: 0.78rem;
+  color: var(--berry);
+  font-weight: 600;
+}
+
+.fda-info {
+  margin-top: 1.5rem;
+  padding: 1rem;
+  background: #f8f9fa;
+  border-radius: 12px;
+  border-left: 3px solid var(--teal);
+}
+
+.fda-info p {
+  font-size: 0.85rem;
+  color: #555;
+  margin: 0;
+  line-height: 1.6;
+}
+
+.fda-number {
+  font-family: 'Prompt', sans-serif;
+  font-weight: 700;
+  color: var(--teal);
+}
+
+/* ===== COMPANY INFO ===== */
+.company-section {
+  background: var(--navy);
+  color: white;
+  position: relative;
+  overflow: hidden;
+}
+
+.company-section::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  right: -20%;
+  width: 600px;
+  height: 600px;
+  background: radial-gradient(circle, rgba(212,168,83,0.08), transparent 70%);
+  border-radius: 50%;
+}
+
+.company-grid {
+  max-width: 1000px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2rem;
+}
+
+.company-card {
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 16px;
+  padding: 2rem;
+  backdrop-filter: blur(10px);
+  transition: transform 0.3s, border-color 0.3s;
+}
+
+.company-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(212,168,83,0.3);
+}
+
+.card-icon {
+  font-size: 2rem;
+  margin-bottom: 1rem;
+}
+
+.company-card h4 {
+  font-family: 'Prompt', sans-serif;
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--gold-light);
+  margin-bottom: 0.5rem;
+}
+
+.company-card p {
+  font-size: 0.9rem;
+  line-height: 1.7;
+  color: rgba(255,255,255,0.6);
+}
+
+/* ===== LUCKY DRAW & FORM SECTION ===== */
+.luckydraw-section {
+  background: linear-gradient(135deg, #0F0A1A 0%, #1A0E2E 40%, #2A1020 100%);
+  color: white;
+  padding: 5rem 1.5rem;
+  position: relative;
+  overflow: hidden;
+}
+
+.luckydraw-section::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse at 30% 20%, rgba(212,168,83,0.1) 0%, transparent 50%),
+    radial-gradient(ellipse at 70% 80%, rgba(155,44,107,0.12) 0%, transparent 50%);
+  pointer-events: none;
+}
+
+.luckydraw-section::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: url("data:image/svg+xml,%3Csvg width='40' height='40' viewBox='0 0 40 40' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%23D4A853' fill-opacity='0.02'%3E%3Cpath d='M20 20.5V18H0v-2h20v-2l2 3.5-2 3zM0 0h2l-2 2zm20 0h2l-2 2zM0 20h2l-2 2zm20 20h2l-2 2zM0 40h2l-2-2z'/%3E%3C/g%3E%3C/svg%3E");
+  pointer-events: none;
+}
+
+.luckydraw-inner {
+  position: relative;
+  z-index: 2;
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+/* Announcement banner */
+.announce-banner {
+  text-align: center;
+  margin-bottom: 3rem;
+}
+
+.announce-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 24px;
+  background: linear-gradient(135deg, rgba(212,168,83,0.15), rgba(212,168,83,0.05));
+  border: 1px solid rgba(212,168,83,0.4);
+  border-radius: 50px;
+  font-family: 'Prompt', sans-serif;
+  font-size: 0.8rem;
+  color: var(--gold-light);
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  margin-bottom: 1.5rem;
+  animation: glow-border 3s ease-in-out infinite;
+}
+
+@keyframes glow-border {
+  0%, 100% { box-shadow: 0 0 15px rgba(212,168,83,0.1); }
+  50% { box-shadow: 0 0 30px rgba(212,168,83,0.25); }
+}
+
+.announce-badge .live-dot {
+  width: 8px; height: 8px;
+  background: #FF4444;
+  border-radius: 50%;
+  animation: blink 1.5s infinite;
+}
+
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.3; }
+}
+
+.announce-title {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(2rem, 5vw, 3.5rem);
+  font-weight: 900;
+  color: white;
+  margin-bottom: 0.5rem;
+}
+
+.announce-title .gold {
+  background: linear-gradient(90deg, var(--gold), var(--gold-light), var(--gold));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.announce-date {
+  font-family: 'Prompt', sans-serif;
+  font-size: 1.1rem;
+  color: rgba(255,255,255,0.6);
+  margin-bottom: 0.5rem;
+}
+
+.announce-date strong {
+  color: var(--coral);
+  font-weight: 700;
+}
+
+/* Prize Grid */
+.prize-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+  margin-bottom: 3rem;
+}
+
+/* Grand Prize Card */
+.prize-item.grand-prize {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 24px;
+  padding: 32px;
+  background: linear-gradient(135deg, rgba(212,168,83,0.15), rgba(155,44,107,0.12));
+  border: 2px solid rgba(212,168,83,0.4);
+  border-radius: 24px;
+  margin-bottom: 12px;
+  position: relative;
+  overflow: hidden;
+}
+
+.prize-item.grand-prize::before {
+  content: '';
+  position: absolute;
+  top: 0; left: -100%; width: 200%; height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(212,168,83,0.1), transparent);
+  animation: sweep 4s infinite;
+}
+
+@keyframes sweep {
+  0% { left: -100%; }
+  100% { left: 100%; }
+}
+
+.grand-prize-img {
+  position: relative;
+  z-index: 1;
+  text-align: center;
+}
+
+.grand-prize-img img {
+  max-width: 220px;
+  max-height: 200px;
+  object-fit: contain;
+  filter: drop-shadow(0 10px 30px rgba(212,168,83,0.3));
+  animation: float-gentle 3s ease-in-out infinite;
+}
+
+@keyframes float-gentle {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+
+.grand-prize-info {
+  position: relative;
+  z-index: 1;
+}
+
+.grand-label {
+  font-family: 'Prompt', sans-serif;
+  font-size: 0.7rem;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 6px;
+}
+
+.grand-name {
+  font-family: 'Playfair Display', serif;
+  font-size: 2rem;
+  font-weight: 900;
+  color: var(--gold-light);
+  margin-bottom: 8px;
+  line-height: 1.2;
+}
+
+/* Top prizes (2nd-3rd) with images */
+.prize-top-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.prize-card {
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 18px;
+  padding: 20px;
+  text-align: center;
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.prize-card:hover {
+  background: rgba(255,255,255,0.08);
+  border-color: rgba(212,168,83,0.25);
+  transform: translateY(-4px);
+}
+
+.prize-card-rank {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  width: 32px; height: 32px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Playfair Display', serif;
+  font-size: 0.85rem;
+  font-weight: 900;
+}
+
+.prize-card-rank.silver { background: linear-gradient(135deg, #C0C0C0, #E8E8E8); color: #333; }
+.prize-card-rank.bronze { background: linear-gradient(135deg, #CD7F32, #E8A860); color: #fff; }
+
+.prize-card-img {
+  width: 100%;
+  height: 120px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 12px;
+}
+
+.prize-card-img img {
+  max-width: 100%;
+  max-height: 110px;
+  object-fit: contain;
+  filter: drop-shadow(0 5px 15px rgba(0,0,0,0.3));
+}
+
+.prize-card-name {
+  font-family: 'Prompt', sans-serif;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #fff;
+  margin-bottom: 4px;
+}
+
+.prize-card-desc {
+  font-size: 0.75rem;
+  color: rgba(255,255,255,0.45);
+  margin-bottom: 8px;
+}
+
+.prize-card-value {
+  font-family: 'Prompt', sans-serif;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--gold);
+}
+
+/* Regular prize items (4th-11th) */
+.prize-item {
+  display: grid;
+  grid-template-columns: 50px 1fr auto;
+  align-items: center;
+  gap: 16px;
+  padding: 16px 20px;
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.06);
+  border-radius: 14px;
+  transition: all 0.3s ease;
+}
+
+.prize-item:hover {
+  background: rgba(255,255,255,0.07);
+  border-color: rgba(212,168,83,0.2);
+  transform: translateX(4px);
+}
+
+.prize-rank {
+  width: 40px; height: 40px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Playfair Display', serif;
+  font-size: 1rem;
+  font-weight: 900;
+  flex-shrink: 0;
+  background: rgba(255,255,255,0.1);
+  color: rgba(255,255,255,0.6);
+  font-size: 0.85rem;
+}
+
+.prize-detail {
+  text-align: left;
+}
+
+.prize-name {
+  font-family: 'Prompt', sans-serif;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: #fff;
+}
+
+.prize-desc {
+  font-size: 0.8rem;
+  color: rgba(255,255,255,0.45);
+  margin-top: 2px;
+}
+
+.prize-value {
+  font-family: 'Prompt', sans-serif;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--gold);
+  white-space: nowrap;
+}
+
+.grand-emoji {
+  font-size: 3.5rem;
+  margin-bottom: 12px;
+  display: block;
+}
+
+.grand-value {
+  font-family: 'Prompt', sans-serif;
+  font-size: 1rem;
+  color: rgba(255,255,255,0.5);
+}
+
+/* Form */
+.form-wrapper {
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 24px;
+  padding: 40px 32px;
+  position: relative;
+  overflow: hidden;
+}
+
+.form-wrapper::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--gold), var(--berry), var(--coral), var(--gold));
+}
+
+.form-section-label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-family: 'Prompt', sans-serif;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--gold);
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  margin-bottom: 24px;
+}
+
+.form-section-label .fl { flex: 1; height: 1px; background: linear-gradient(90deg, rgba(212,168,83,0.3), transparent); }
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.form-group {
+  margin-bottom: 18px;
+}
+
+.form-group label {
+  display: block;
+  font-family: 'Prompt', sans-serif;
+  font-size: 0.82rem;
+  font-weight: 500;
+  color: rgba(255,255,255,0.65);
+  margin-bottom: 7px;
+}
+
+.form-group label .req { color: var(--coral); }
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+  width: 100%;
+  padding: 13px 16px;
+  background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 12px;
+  color: #fff;
+  font-family: 'Sarabun', sans-serif;
+  font-size: 0.95rem;
+  transition: all 0.3s ease;
+  outline: none;
+}
+
+.form-group input::placeholder,
+.form-group textarea::placeholder {
+  color: rgba(255,255,255,0.2);
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+  border-color: var(--gold);
+  background: rgba(212,168,83,0.06);
+  box-shadow: 0 0 0 3px rgba(212,168,83,0.08);
+}
+
+.form-group select {
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath d='M6 8L1 3h10z' fill='%23D4A853'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 14px center;
+  cursor: pointer;
+}
+
+.form-group select option {
+  background: #1A1F3A;
+  color: #fff;
+}
+
+.form-group textarea {
+  min-height: 130px;
+  resize: vertical;
+  line-height: 1.7;
+}
+
+.textarea-hint {
+  font-size: 0.72rem;
+  color: rgba(255,255,255,0.3);
+  text-align: right;
+  margin-top: 4px;
+}
+
+/* Star rating */
+.stars {
+  display: flex;
+  direction: rtl;
+  justify-content: flex-end;
+  gap: 6px;
+  margin-top: 4px;
+}
+
+.stars input { display: none; }
+
+.stars label {
+  font-size: 2rem;
+  color: rgba(255,255,255,0.12);
+  cursor: pointer;
+  transition: all 0.2s;
+  user-select: none;
+}
+
+.stars label:hover,
+.stars label:hover ~ label,
+.stars input:checked ~ label {
+  color: var(--gold);
+  text-shadow: 0 0 10px rgba(212,168,83,0.4);
+}
+
+/* Upload */
+.upload-box {
+  border: 2px dashed rgba(255,255,255,0.1);
+  border-radius: 14px;
+  padding: 24px;
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.3s;
+  position: relative;
+  overflow: hidden;
+}
+
+.upload-box:hover {
+  border-color: var(--gold);
+  background: rgba(212,168,83,0.03);
+}
+
+.upload-box input[type="file"] {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.upload-icon-big { font-size: 2rem; margin-bottom: 6px; }
+.upload-label { font-size: 0.9rem; color: rgba(255,255,255,0.4); }
+.upload-sub { font-size: 0.72rem; color: rgba(255,255,255,0.2); margin-top: 3px; }
+
+.previews {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 10px;
+}
+
+.previews img {
+  width: 64px; height: 64px;
+  border-radius: 10px;
+  object-fit: cover;
+  border: 2px solid rgba(255,255,255,0.08);
+}
+
+/* Consent */
+.consent-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 14px 16px;
+  background: rgba(255,255,255,0.03);
+  border-radius: 12px;
+  margin: 20px 0 24px;
+  cursor: pointer;
+}
+
+.consent-row input[type="checkbox"] {
+  width: 20px; height: 20px; min-width: 20px;
+  accent-color: var(--gold);
+  cursor: pointer;
+  margin-top: 2px;
+}
+
+.consent-row span {
+  font-size: 0.8rem;
+  color: rgba(255,255,255,0.5);
+  line-height: 1.6;
+}
+
+/* Submit */
+.submit-btn {
+  width: 100%;
+  padding: 17px;
+  border: none;
+  border-radius: 14px;
+  font-family: 'Prompt', sans-serif;
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: #1A0A12;
+  cursor: pointer;
+  background: linear-gradient(135deg, var(--gold-light), var(--gold));
+  position: relative;
+  overflow: hidden;
+  transition: all 0.3s;
+  letter-spacing: 1px;
+}
+
+.submit-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 30px rgba(212,168,83,0.3);
+}
+
+.submit-btn::after {
+  content: '';
+  position: absolute;
+  top: 0; left: -100%; width: 100%; height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.25), transparent);
+  animation: btn-shine 3s infinite;
+}
+
+@keyframes btn-shine {
+  0% { left: -100%; }
+  100% { left: 200%; }
+}
+
+.form-divider {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.06), transparent);
+  margin: 24px 0;
+}
+
+/* ===== SUCCESS MODAL ===== */
+.success-modal {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(15,10,26,0.95);
+  z-index: 1000;
+  align-items: center;
+  justify-content: center;
+  animation: fadeIn 0.3s ease;
+}
+
+.success-modal.show { display: flex; }
+
+.success-box {
+  text-align: center;
+  padding: 48px 32px;
+  animation: popIn 0.5s ease;
+}
+
+@keyframes popIn {
+  from { opacity: 0; transform: scale(0.85); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+.success-circle {
+  width: 90px; height: 90px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--gold), var(--berry));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2.8rem;
+  margin: 0 auto 20px;
+  box-shadow: 0 0 50px rgba(212,168,83,0.3);
+}
+
+.success-box h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.8rem;
+  color: var(--gold-light);
+  margin-bottom: 10px;
+}
+
+.success-box p {
+  color: rgba(255,255,255,0.55);
+  font-size: 0.95rem;
+  max-width: 340px;
+  margin: 0 auto;
+  line-height: 1.7;
+}
+
+.close-btn {
+  margin-top: 28px;
+  padding: 12px 40px;
+  border: 1px solid var(--gold);
+  background: transparent;
+  color: var(--gold);
+  border-radius: 50px;
+  font-family: 'Prompt', sans-serif;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+.close-btn:hover {
+  background: var(--gold);
+  color: var(--navy);
+}
+
+/* ===== THANK YOU / FOOTER ===== */
+.thankyou {
+  text-align: center;
+  padding: 6rem 2rem;
+  background: linear-gradient(180deg, var(--warm-white) 0%, var(--cream) 100%);
+  position: relative;
+}
+
+.thankyou-emoji {
+  font-size: 4rem;
+  margin-bottom: 1.5rem;
+  animation: float 3s ease-in-out infinite;
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-12px); }
+}
+
+.thankyou h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(2rem, 5vw, 3.5rem);
+  font-weight: 900;
+  color: var(--navy);
+  margin-bottom: 1rem;
+}
+
+.thankyou p {
+  font-size: 1.1rem;
+  color: #888;
+  max-width: 600px;
+  margin: 0 auto 2rem;
+  line-height: 1.8;
+}
+
+.thankyou-brand {
+  font-family: 'Prompt', sans-serif;
+  font-size: 0.85rem;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  color: var(--gold);
+  padding-top: 2rem;
+  border-top: 1px solid rgba(212,168,83,0.3);
+  display: inline-block;
+}
+
+/* ===== DIVIDER ===== */
+.divider {
+  width: 80px;
+  height: 3px;
+  background: linear-gradient(90deg, var(--gold), var(--berry));
+  margin: 1rem auto 0;
+  border-radius: 2px;
+}
+
+/* ===== SCROLL ANIMATIONS ===== */
+.reveal {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 768px) {
+  .intro-grid { grid-template-columns: 1fr; gap: 2rem; }
+  .gallery-mosaic { grid-template-columns: repeat(2, 1fr); gap: 8px; }
+  .gallery-item.featured { grid-column: span 2; }
+  .product-card { grid-template-columns: 1fr; }
+  .company-grid { grid-template-columns: 1fr; }
+  .form-row { grid-template-columns: 1fr; }
+  .form-wrapper { padding: 28px 18px; }
+  .prize-item { grid-template-columns: 40px 1fr auto; gap: 10px; padding: 12px 14px; }
+  .prize-item.grand-prize { grid-template-columns: 1fr; text-align: center; padding: 24px 20px; }
+  .grand-prize-img img { max-width: 160px; }
+  .grand-name { font-size: 1.5rem; }
+  .prize-top-grid { grid-template-columns: 1fr 1fr; gap: 8px; }
+  .prize-card { padding: 14px; }
+  .prize-card-img { height: 90px; }
+  .prize-card-name { font-size: 0.8rem; }
+  section { padding: 3rem 1rem; }
+}
+</style>
+</head>
+<body>
+
+<!-- Dark Mode Toggle -->
+<button class="theme-toggle" onclick="toggleTheme()" aria-label="สลับโหมดมืด/สว่าง" title="Dark Mode">🌙</button>
+
+<!-- ===== HERO ===== -->
+<section class="hero">
+  <div class="hero-particles">
+    <script>
+      document.addEventListener('DOMContentLoaded', () => {
+        const container = document.querySelector('.hero-particles');
+        for (let i = 0; i < 30; i++) {
+          const p = document.createElement('div');
+          p.className = 'particle';
+          p.style.left = Math.random() * 100 + '%';
+          p.style.top = Math.random() * 100 + '%';
+          p.style.animationDelay = Math.random() * 4 + 's';
+          p.style.animationDuration = (3 + Math.random() * 3) + 's';
+          p.style.width = p.style.height = (2 + Math.random() * 4) + 'px';
+          container.appendChild(p);
+        }
+      });
+    </script>
+  </div>
+  <div class="hero-content">
+    <div class="hero-logo"><img src="images/logo/logo-rgii.webp" alt="Rich Global International" style="width:80%;height:80%;object-fit:contain;border-radius:50%;"></div>
+    <div class="hero-subtitle">Rich Global International</div>
+    <h1>Memories of <span class="accent">Togetherness</span></h1>
+    <p style="color:rgba(255,255,255,0.6); font-size:1.05rem; margin:1rem 0 1.5rem; font-family:'Sarabun',sans-serif;">
+      บันทึกความทรงจำ · โปรโมชั่นล่องแพเขื่อนอุบลรัตน์ 28 มีนาคม 2569
+    </p>
+    <div class="hero-date">2569 · RICH GLOBAL FAMILY</div>
+  </div>
+  <div class="scroll-hint">เลื่อนลง</div>
+</section>
+
+<!-- ===== INTRO ===== -->
+<section class="intro">
+  <div class="section-header reveal">
+    <div class="section-tag">About This Event</div>
+    <h2 class="section-title">วันแห่งความ<span class="em">สุข</span>ที่เราร่วมกัน</h2>
+    <div class="divider"></div>
+  </div>
+  <div class="intro-grid">
+    <div class="intro-text reveal">
+      <p>งานเลี้ยงสังสรรค์ของ <span class="highlight">Rich Global International</span> จัดขึ้นอย่างอบอุ่นและสนุกสนาน ณ แพภูเบท เขื่อนอุบลรัตน์ ท่ามกลางวิวทิวทัศน์ภูเขาและสายน้ำอันงดงาม</p>
+      <p>ทุกคนมาร่วมงานด้วยรอยยิ้ม พร้อมร่วมกิจกรรมสนุกสนาน สร้างเครือข่าย และร่วมฉลองความสำเร็จของผลิตภัณฑ์ Raspberry Plus</p>
+      <p>บรรยากาศแห่งความสุข รอยยิ้ม และมิตรภาพ ที่จะอยู่ในความทรงจำของพวกเราตลอดไป</p>
+    </div>
+    <div class="intro-stats reveal">
+      <div class="stat-card">
+        <div class="stat-number">60+</div>
+        <div class="stat-label">ผู้ร่วมงาน</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-number">1</div>
+        <div class="stat-label">วันแห่งความสุข</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-number">&#x221E;</div>
+        <div class="stat-label">ความทรงจำ</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-number">&#10084;</div>
+        <div class="stat-label">ครอบครัว RG</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== GALLERY ===== -->
+<section class="gallery">
+  <div class="section-header reveal">
+    <div class="section-tag" style="color:var(--gold-light);">Gallery</div>
+    <h2 class="section-title">ภาพแห่ง<span class="em">ความทรงจำ</span></h2>
+    <div class="divider"></div>
+  </div>
+  <div class="gallery-mosaic reveal">
+    <div class="gallery-item featured">
+      <img src="images/gallery/event-party.jpg" alt="งานเลี้ยง Rich Global" loading="lazy">
+      <div class="overlay"><span class="overlay-text">บรรยากาศงานเลี้ยง · แพภูเบท เขื่อนอุบลรัตน์</span></div>
+    </div>
+    <div class="gallery-item">
+      <img src="images/gallery/event-gathering.jpg" alt="สังสรรค์ร่วมกัน" loading="lazy">
+      <div class="overlay"><span class="overlay-text">สังสรรค์ร่วมกัน</span></div>
+    </div>
+    <div class="gallery-item">
+      <img src="images/gallery/event-family.jpg" alt="กิจกรรมครอบครัว Rich Global" loading="lazy">
+      <div class="overlay"><span class="overlay-text">กิจกรรมครอบครัว Rich Global</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== PRODUCT ===== -->
+<section class="product-section">
+  <div class="section-header reveal">
+    <div class="section-tag">Our Product</div>
+    <h2 class="section-title">Raspberry <span class="em">Plus</span></h2>
+    <div class="divider"></div>
+  </div>
+  <div class="product-card reveal">
+    <div class="product-visual" style="padding:0; background: linear-gradient(135deg, #f8e8f0, #fff5f8, #fce4ec);">
+      <img src="images/product/hero-banner.jpg" alt="Raspberry Plus" style="width:100%;height:100%;object-fit:cover;">
+    </div>
+    <div class="product-info">
+      <h3>ผลิตภัณฑ์เสริมอาหาร</h3>
+      <p>Dietary Supplement Product คุณภาพระดับพรีเมียม ผลิตด้วยกรรมวิธีผสมแห้ง (Dry Mixing) ประกอบด้วยสารสำคัญจากธรรมชาติ 16 ชนิด พร้อมบริโภค ซองละ 5 กรัม</p>
+      <div class="product-features">
+        <span class="feature-tag">Inulin</span>
+        <span class="feature-tag">Fish Collagen Dipeptide</span>
+        <span class="feature-tag">L-Arginine</span>
+        <span class="feature-tag">L-Glutathione</span>
+        <span class="feature-tag">L-Glutamine</span>
+        <span class="feature-tag">Red Raspberry Extract</span>
+        <span class="feature-tag">Goji Berry Extract</span>
+        <span class="feature-tag">Blueberry Extract</span>
+        <span class="feature-tag">Acerola Cherry</span>
+      </div>
+      <div class="fda-info">
+        <p>
+          &#9989; จดทะเบียน อย. เรียบร้อย<br>
+          เลขสารบบอาหาร: <span class="fda-number">10-1-19556-5-0272</span><br>
+          ผลิตโดย: บริษัท เดอะ ทวิน พลัส เอ็ม. จำกัด
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Ingredients Detail Image -->
+  <div class="reveal" style="max-width:700px; margin:2.5rem auto 0; text-align:center;">
+    <img src="images/product/info-ingredients.jpg" alt="ส่วนผสม 16 ชนิดของ Raspberry Plus" style="width:100%; border-radius:20px; box-shadow: 0 20px 60px rgba(0,0,0,0.08);">
+  </div>
+</section>
+
+<!-- ===== CERTIFICATIONS TIMELINE ===== -->
+<section style="background: linear-gradient(180deg, var(--warm-white) 0%, var(--cream) 100%); padding: 5rem 1.5rem;">
+  <div class="section-header reveal">
+    <div class="section-tag">Certifications</div>
+    <h2 class="section-title">มาตรฐานและ<span class="em">ใบรับรอง</span>ครบถ้วน</h2>
+    <div class="divider"></div>
+  </div>
+  <div class="reveal" style="max-width:800px; margin:0 auto; text-align:center;">
+    <img src="images/timeline-certifications.jpg" alt="Timeline มาตรฐานและใบรับรองครบถ้วน - Raspberry Plus" style="width:100%; max-width:750px; border-radius:20px; box-shadow: 0 20px 60px rgba(0,0,0,0.1);">
+    <div style="display:flex; flex-wrap:wrap; justify-content:center; gap:12px; margin-top:24px;">
+      <span style="padding:8px 18px; background:white; border-radius:50px; font-family:'Prompt',sans-serif; font-size:0.8rem; font-weight:600; color:var(--teal); box-shadow:0 2px 10px rgba(0,0,0,0.06);">&#9989; อย. 10-1-19556-5-0272</span>
+      <span style="padding:8px 18px; background:white; border-radius:50px; font-family:'Prompt',sans-serif; font-size:0.8rem; font-weight:600; color:var(--berry); box-shadow:0 2px 10px rgba(0,0,0,0.06);">&#9989; GMP Certified</span>
+      <span style="padding:8px 18px; background:white; border-radius:50px; font-family:'Prompt',sans-serif; font-size:0.8rem; font-weight:600; color:var(--deep-red); box-shadow:0 2px 10px rgba(0,0,0,0.06);">&#9989; สคบ. รับรอง</span>
+      <span style="padding:8px 18px; background:white; border-radius:50px; font-family:'Prompt',sans-serif; font-size:0.8rem; font-weight:600; color:var(--navy); box-shadow:0 2px 10px rgba(0,0,0,0.06);">&#9989; Halal Certified</span>
+    </div>
+  </div>
+</section>
+
+<!-- ===== COMPANY ===== -->
+<section class="company-section">
+  <div class="section-header reveal">
+    <div class="section-tag" style="color:var(--gold-light);">About Us</div>
+    <h2 class="section-title" style="color:white;">Rich Global <span class="em" style="color:var(--gold-light);">International</span></h2>
+    <div class="divider"></div>
+  </div>
+  <div class="company-grid reveal">
+    <div class="company-card">
+      <div class="card-icon">&#127970;</div>
+      <h4>บริษัท ริช โกลบอล อินเตอร์เนชั่นแนล จำกัด</h4>
+      <p>ทะเบียนเลขที่ 0105568209862 · จดทะเบียน 24 ตุลาคม 2568 · ทุนจดทะเบียน 5,000,000 บาท</p>
+    </div>
+    <div class="company-card">
+      <div class="card-icon">&#127919;</div>
+      <h4>วิสัยทัศน์</h4>
+      <p>มุ่งมั่นพัฒนาผลิตภัณฑ์เสริมอาหารคุณภาพสูง เพื่อสุขภาพที่ดีของทุกคน พร้อมสร้างโอกาสทางธุรกิจร่วมกัน</p>
+    </div>
+    <div class="company-card">
+      <div class="card-icon">&#129309;</div>
+      <h4>ครอบครัว Rich Global</h4>
+      <p>เราเชื่อมั่นในพลังของการทำงานเป็นทีม ความสามัคคี และการเติบโตไปด้วยกัน ทุกคนคือส่วนสำคัญของความสำเร็จ</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===== LUCKY DRAW + FORM ===== -->
+<section class="luckydraw-section" id="luckydraw">
+  <div class="luckydraw-inner">
+
+    <!-- Announcement -->
+    <div class="announce-banner reveal">
+      <div class="announce-badge">
+        <span class="live-dot"></span>
+        Lucky Draw · ชิงรางวัลใหญ่
+      </div>
+      <h2 class="announce-title">ลุ้นรับ <span class="gold">iPad Air M4</span></h2>
+      <p class="announce-date">ประกาศผล <strong>31 มีนาคม 2569</strong></p>
+      <p style="color:rgba(255,255,255,0.4); font-size:0.85rem;">เล่าความประทับใจ · ยิ่งเล่ามาก ยิ่งมีโอกาสมาก</p>
+    </div>
+
+    <!-- Prize List -->
+    <div class="prize-grid reveal">
+
+      <!-- Grand Prize - iPad Air M4 -->
+      <div class="prize-item grand-prize">
+        <div class="grand-prize-img">
+          <img src="images/prizes/prize-ipad.png" alt="iPad Air M4" loading="lazy">
+        </div>
+        <div class="grand-prize-info">
+          <span class="grand-label">Grand Prize · รางวัลที่ 1</span>
+          <span class="grand-name">iPad Air M4</span>
+          <span class="grand-value" style="font-family:'Prompt',sans-serif; font-size:1rem; font-weight:700; color:var(--gold); display:block; margin-top:8px;">มูลค่า ~22,900 บาท</span>
+        </div>
+      </div>
+
+      <!-- 2nd & 3rd - Card layout with images -->
+      <div class="prize-top-grid">
+        <!-- 2nd Prize -->
+        <div class="prize-card">
+          <div class="prize-card-rank silver">2</div>
+          <div class="prize-card-img">
+            <img src="images/prizes/prize-gold-bar.png" alt="ทองคำแท่ง 1 สลึง" loading="lazy">
+          </div>
+          <div class="prize-card-name">ทองคำแท่ง 1 สลึง + Raspberry Plus 1 กล่อง</div>
+          <div class="prize-card-desc">ทองแท้ จับต้องได้ ร่ำรวยเฮง!</div>
+          <div class="prize-card-value">~9,000฿</div>
+        </div>
+        <!-- 3rd Prize -->
+        <div class="prize-card">
+          <div class="prize-card-rank bronze">3</div>
+          <div class="prize-card-img">
+            <img src="images/prizes/prize-airpods.png" alt="AirPods 4" loading="lazy">
+          </div>
+          <div class="prize-card-name">AirPods 4 + Raspberry Plus 1 กล่อง</div>
+          <div class="prize-card-desc">หูฟังไร้สาย Apple รุ่นล่าสุด</div>
+          <div class="prize-card-value">~5,500฿</div>
+        </div>
+      </div>
+
+      <!-- 4th -->
+      <div class="prize-item">
+        <div class="prize-rank">4</div>
+        <div class="prize-detail">
+          <div class="prize-name">💵 เงินรางวัล 3,000 บาท + Raspberry Plus 1 กล่อง</div>
+          <div class="prize-desc">เงินสด พร้อมผลิตภัณฑ์</div>
+        </div>
+        <div class="prize-value">~3,300฿</div>
+      </div>
+
+      <!-- 5th -->
+      <div class="prize-item">
+        <div class="prize-rank">5</div>
+        <div class="prize-detail">
+          <div class="prize-name">🎁 Gift Voucher Central 2,000 บาท + Raspberry Plus 1 กล่อง</div>
+          <div class="prize-desc">ช้อปได้ตามใจ</div>
+        </div>
+        <div class="prize-value">~2,300฿</div>
+      </div>
+
+      <!-- 6th - JBL Go 4 with image -->
+      <div class="prize-item" style="grid-template-columns: 50px 50px 1fr auto;">
+        <div class="prize-rank">6</div>
+        <div style="width:45px;height:45px;display:flex;align-items:center;justify-content:center;">
+          <img src="images/prizes/prize-speaker.png" alt="JBL Go 4" style="max-width:100%;max-height:100%;object-fit:contain;filter:drop-shadow(0 2px 6px rgba(0,0,0,0.3));">
+        </div>
+        <div class="prize-detail">
+          <div class="prize-name">ลำโพง JBL Go 4 + Raspberry Plus 5 ซอง</div>
+          <div class="prize-desc">ลำโพงพกพา กันน้ำ เสียงดี</div>
+        </div>
+        <div class="prize-value">~2,000฿</div>
+      </div>
+
+      <!-- 7th -->
+      <div class="prize-item">
+        <div class="prize-rank">7</div>
+        <div class="prize-detail">
+          <div class="prize-name">💵 เงินรางวัล 1,500 บาท + Raspberry Plus 5 ซอง</div>
+          <div class="prize-desc">เงินสด พร้อมของแถม</div>
+        </div>
+        <div class="prize-value">~1,700฿</div>
+      </div>
+
+      <!-- 8th -->
+      <div class="prize-item">
+        <div class="prize-rank">8</div>
+        <div class="prize-detail">
+          <div class="prize-name">🎧 หูฟังบลูทูธ + แก้วสแตนเลส RG + Raspberry Plus 1 กล่อง</div>
+          <div class="prize-desc">ชุดไลฟ์สไตล์ครบเซ็ต</div>
+        </div>
+        <div class="prize-value">~1,500฿</div>
+      </div>
+
+      <!-- 9th -->
+      <div class="prize-item">
+        <div class="prize-rank">9</div>
+        <div class="prize-detail">
+          <div class="prize-name">🎁 Gift Voucher 1,000 บาท + Raspberry Plus 5 ซอง</div>
+          <div class="prize-desc">ช้อปปิ้ง + สุขภาพ</div>
+        </div>
+        <div class="prize-value">~1,200฿</div>
+      </div>
+
+      <!-- 10th -->
+      <div class="prize-item">
+        <div class="prize-rank">10</div>
+        <div class="prize-detail">
+          <div class="prize-name">🔋 Power Bank + กระเป๋า Rich Global + Raspberry Plus 5 ซอง</div>
+          <div class="prize-desc">ชุดเดินทางพร้อมลุย</div>
+        </div>
+        <div class="prize-value">~1,000฿</div>
+      </div>
+
+      <!-- 11th -->
+      <div class="prize-item">
+        <div class="prize-rank">11</div>
+        <div class="prize-detail">
+          <div class="prize-name">🎁 Gift Voucher 500 บาท + Raspberry Plus 1 กล่อง</div>
+          <div class="prize-desc">ของขวัญปิดท้าย</div>
+        </div>
+        <div class="prize-value">~800฿</div>
+      </div>
+
+    </div>
+
+    <!-- Registration Form -->
+    <div class="form-wrapper reveal">
+
+      <div class="form-section-label">
+        ข้อมูลผู้ร่วมกิจกรรม
+        <span class="fl"></span>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label>ชื่อ - นามสกุล <span class="req">*</span></label>
+          <input type="text" id="fullname" placeholder="กรอกชื่อ-นามสกุล" required>
+        </div>
+        <div class="form-group">
+          <label>ชื่อเล่น</label>
+          <input type="text" id="nickname" placeholder="ชื่อเล่น">
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label>เบอร์โทรศัพท์ <span class="req">*</span></label>
+          <input type="tel" id="phone" placeholder="08X-XXX-XXXX" required>
+        </div>
+        <div class="form-group">
+          <label>LINE ID</label>
+          <input type="text" id="lineid" placeholder="@line_id">
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label>ตำแหน่ง / สถานะในทีม <span class="req">*</span></label>
+        <select id="position" required>
+          <option value="" disabled selected>เลือกตำแหน่ง</option>
+          <option value="ประธาน">ประธาน</option>
+          <option value="MD">MD</option>
+          <option value="CEO">CEO</option>
+          <option value="COO">COO</option>
+          <option value="GM">GM</option>
+          <option value="แขกGM">แขก GM</option>
+          <option value="สมาชิก">สมาชิก</option>
+          <option value="แขกรับเชิญ">แขกรับเชิญ</option>
+          <option value="อื่นๆ">อื่นๆ</option>
+        </select>
+      </div>
+
+      <div class="form-divider"></div>
+
+      <div class="form-section-label">
+        เล่าความประทับใจ · ชิงรางวัล
+        <span class="fl"></span>
+      </div>
+
+      <div class="form-group">
+        <label>ให้คะแนนความประทับใจ <span class="req">*</span></label>
+        <div class="stars">
+          <input type="radio" name="rating" id="s5" value="5"><label for="s5">★</label>
+          <input type="radio" name="rating" id="s4" value="4"><label for="s4">★</label>
+          <input type="radio" name="rating" id="s3" value="3"><label for="s3">★</label>
+          <input type="radio" name="rating" id="s2" value="2"><label for="s2">★</label>
+          <input type="radio" name="rating" id="s1" value="1"><label for="s1">★</label>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label>เล่าความประทับใจจากกิจกรรม <span class="req">*</span></label>
+        <textarea id="impression" placeholder="เล่าประสบการณ์ ความประทับใจที่มีต่อกิจกรรมล่องแพ ผลิตภัณฑ์ Raspberry Plus หรือทีม Rich Global ของเรา..."></textarea>
+        <div class="textarea-hint">ยิ่งเล่าละเอียด ยิ่งมีโอกาสได้รางวัล!</div>
+      </div>
+
+      <div class="form-group">
+        <label>ผลิตภัณฑ์ที่ชื่นชอบมากที่สุด</label>
+        <select id="fav_product">
+          <option value="" disabled selected>เลือกผลิตภัณฑ์</option>
+          <option value="Raspberry Plus">Raspberry Plus ราสเบอร์รี่ พลัส</option>
+          <option value="อื่นๆ">ผลิตภัณฑ์อื่นๆ</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label>อัพโหลดรูปกิจกรรม (ถ้ามี)</label>
+        <div class="upload-box" id="uploadArea">
+          <div class="upload-icon-big">📸</div>
+          <div class="upload-label">แตะเพื่อเลือกรูปภาพ</div>
+          <div class="upload-sub">รองรับ JPG, PNG ขนาดไม่เกิน 5MB</div>
+          <input type="file" id="fileInput" accept="image/*" multiple>
+        </div>
+        <div class="previews" id="previewContainer"></div>
+      </div>
+
+      <div class="form-divider"></div>
+
+      <label class="consent-row" for="consent">
+        <input type="checkbox" id="consent" required>
+        <span>ข้าพเจ้ายินยอมให้ บริษัท ริช โกลบอล อินเตอร์เนชั่นแนล จำกัด ใช้ข้อมูลและเรื่องราวความประทับใจเพื่อประชาสัมพันธ์กิจกรรมของบริษัท และยอมรับเงื่อนไขการร่วมชิงรางวัล ประกาศผล 31 มีนาคม 2569</span>
+      </label>
+
+      <button class="submit-btn" onclick="submitForm()">
+        ✨ ส่งข้อมูลร่วมชิงรางวัล
+      </button>
+
+    </div>
+  </div>
+</section>
+
+<!-- ===== THANK YOU ===== -->
+<section class="thankyou">
+  <div class="reveal">
+    <div class="thankyou-emoji">&#127881;</div>
+    <h2>ขอบคุณทุกความทรงจำ</h2>
+    <p>ขอบคุณทุกท่านที่มาร่วมงานและสร้างช่วงเวลาดีๆ ร่วมกัน<br>ทุกรอยยิ้ม ทุกเสียงหัวเราะ คือพลังที่ขับเคลื่อนให้เราเดินหน้าไปด้วยกัน</p>
+    <div class="thankyou-brand">RICH GLOBAL INTERNATIONAL · ริช โกลบอล อินเตอร์เนชั่นแนล</div>
+  </div>
+</section>
+
+<!-- ===== SUCCESS MODAL ===== -->
+<div class="success-modal" id="successModal">
+  <div class="success-box">
+    <div class="success-circle">🎉</div>
+    <h2>ส่งข้อมูลสำเร็จ!</h2>
+    <p>ขอบคุณที่ร่วมกิจกรรมกับ Rich Global<br>ลุ้นรับ iPad Air M4 และของรางวัลอีกมากมาย<br><strong style="color:var(--coral);">ประกาศผล 31 มีนาคม 2569</strong></p>
+    <button class="close-btn" onclick="closeModal()">ปิด</button>
+  </div>
+</div>
+
+<script>
+// Scroll reveal
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) entry.target.classList.add('visible');
+  });
+}, { threshold: 0.12 });
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+// File upload
+document.getElementById('fileInput').addEventListener('change', function(e) {
+  const container = document.getElementById('previewContainer');
+  container.innerHTML = '';
+  Array.from(e.target.files).slice(0, 5).forEach(file => {
+    const reader = new FileReader();
+    reader.onload = ev => {
+      const img = document.createElement('img');
+      img.src = ev.target.result;
+      container.appendChild(img);
+    };
+    reader.readAsDataURL(file);
+  });
+});
+
+// Submit
+function submitForm() {
+  const name = document.getElementById('fullname').value.trim();
+  const phone = document.getElementById('phone').value.trim();
+  const position = document.getElementById('position').value;
+  const impression = document.getElementById('impression').value.trim();
+  const consent = document.getElementById('consent').checked;
+  const rating = document.querySelector('input[name="rating"]:checked');
+
+  if (!name) return alert('กรุณากรอกชื่อ-นามสกุล');
+  if (!phone) return alert('กรุณากรอกเบอร์โทรศัพท์');
+  if (!position) return alert('กรุณาเลือกตำแหน่ง');
+  if (!rating) return alert('กรุณาให้คะแนนความประทับใจ');
+  if (!impression) return alert('กรุณาเล่าความประทับใจ');
+  if (!consent) return alert('กรุณายินยอมเงื่อนไขการร่วมกิจกรรม');
+
+  document.getElementById('successModal').classList.add('show');
+}
+
+function closeModal() {
+  document.getElementById('successModal').classList.remove('show');
+  // Reset form
+  ['fullname','nickname','phone','lineid','impression'].forEach(id => document.getElementById(id).value = '');
+  document.getElementById('position').selectedIndex = 0;
+  document.getElementById('fav_product').selectedIndex = 0;
+  document.getElementById('consent').checked = false;
+  document.getElementById('previewContainer').innerHTML = '';
+  document.getElementById('fileInput').value = '';
+  document.querySelectorAll('input[name="rating"]').forEach(r => r.checked = false);
+}
+
+// ===== DARK MODE TOGGLE =====
+function toggleTheme() {
+  const html = document.documentElement;
+  const btn = document.querySelector('.theme-toggle');
+  if (html.getAttribute('data-theme') === 'dark') {
+    html.removeAttribute('data-theme');
+    btn.textContent = '🌙';
+    localStorage.setItem('theme', 'light');
+  } else {
+    html.setAttribute('data-theme', 'dark');
+    btn.textContent = '☀️';
+    localStorage.setItem('theme', 'dark');
+  }
+}
+// Restore saved theme
+(function() {
+  const saved = localStorage.getItem('theme');
+  if (saved === 'dark') {
+    document.documentElement.setAttribute('data-theme', 'dark');
+    const btn = document.querySelector('.theme-toggle');
+    if (btn) btn.textContent = '☀️';
+  }
+})();
+</script>
+
+</body>
+</html>
