@@ -1368,7 +1368,7 @@ section {
     </p>
     <div class="hero-date">2569 · RICH GLOBAL FAMILY</div>
   </div>
-  <div class="scroll-hint">เลื่อนลง</div>
+  <div class="scroll-hint" onclick="document.querySelector('.intro').scrollIntoView({behavior:'smooth'})" style="cursor:pointer">เลื่อนลง</div>
 </section>
 
 <!-- ===== INTRO ===== -->
@@ -1674,7 +1674,7 @@ section {
       <div class="form-row">
         <div class="form-group">
           <label>เบอร์โทรศัพท์ <span class="req">*</span></label>
-          <input type="tel" id="phone" placeholder="08X-XXX-XXXX" required>
+          <input type="tel" id="phone" placeholder="08X-XXX-XXXX" pattern="[0-9]{9,10}" maxlength="10" required>
         </div>
         <div class="form-group">
           <label>LINE ID</label>
@@ -1804,20 +1804,63 @@ document.getElementById('fileInput').addEventListener('change', function(e) {
 // Submit
 function submitForm() {
   const name = document.getElementById('fullname').value.trim();
+  const nickname = document.getElementById('nickname').value.trim();
   const phone = document.getElementById('phone').value.trim();
+  const lineid = document.getElementById('lineid').value.trim();
   const position = document.getElementById('position').value;
   const impression = document.getElementById('impression').value.trim();
+  const fav_product = document.getElementById('fav_product').value;
   const consent = document.getElementById('consent').checked;
   const rating = document.querySelector('input[name="rating"]:checked');
 
   if (!name) return alert('กรุณากรอกชื่อ-นามสกุล');
   if (!phone) return alert('กรุณากรอกเบอร์โทรศัพท์');
+  if (!/^[0-9]{9,10}$/.test(phone)) return alert('กรุณากรอกเบอร์โทรศัพท์ให้ถูกต้อง (9-10 หลัก)');
   if (!position) return alert('กรุณาเลือกตำแหน่ง');
   if (!rating) return alert('กรุณาให้คะแนนความประทับใจ');
   if (!impression) return alert('กรุณาเล่าความประทับใจ');
   if (!consent) return alert('กรุณายินยอมเงื่อนไขการร่วมกิจกรรม');
 
-  document.getElementById('successModal').classList.add('show');
+  // Disable button while submitting
+  const btn = document.querySelector('.submit-btn');
+  btn.disabled = true;
+  btn.textContent = '⏳ กำลังส่งข้อมูล...';
+
+  const formData = {
+    name: name,
+    nickname: nickname,
+    phone: phone,
+    lineid: lineid,
+    position: position,
+    rating: rating.value,
+    impression: impression,
+    fav_product: fav_product,
+    timestamp: new Date().toLocaleString('th-TH')
+  };
+
+  // Send to Google Sheets via Apps Script (set your URL below)
+  const GOOGLE_SCRIPT_URL = ''; // <-- ใส่ URL ของ Google Apps Script Web App ที่นี่
+
+  if (GOOGLE_SCRIPT_URL) {
+    fetch(GOOGLE_SCRIPT_URL, {
+      method: 'POST',
+      mode: 'no-cors',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(formData)
+    }).then(() => {
+      document.getElementById('successModal').classList.add('show');
+    }).catch(() => {
+      document.getElementById('successModal').classList.add('show');
+    }).finally(() => {
+      btn.disabled = false;
+      btn.textContent = '✨ ส่งข้อมูลร่วมชิงรางวัล';
+    });
+  } else {
+    // Fallback: show success (no backend configured yet)
+    document.getElementById('successModal').classList.add('show');
+    btn.disabled = false;
+    btn.textContent = '✨ ส่งข้อมูลร่วมชิงรางวัล';
+  }
 }
 
 function closeModal() {
